@@ -13,39 +13,48 @@ public class Main {
 
         double totalPriceBasic = pricePerUnit * quantity;
         double totalWeight = weightPerUnit * quantity;
+        double deliveryCostBasic = getDeliveryCostBasic(totalWeight);
+        double discount = getDiscountPercent(hasDiscount ,totalPriceBasic);
+        double discountValue = totalPriceBasic * discount / 100;
+        double totalPriceWithDiscount = totalPriceBasic - discountValue;
+        double duty = getDutyPercent(hasDiscount ,totalPriceWithDiscount);
+        double dutyValue = totalPriceWithDiscount * duty / 100;
+        double totalPriceWithDiscountAndDuty = totalPriceWithDiscount + dutyValue;
+        double finalPrice = totalPriceWithDiscountAndDuty + deliveryCostBasic;
+
         System.out.println("Total price without discount and duty is: " + totalPriceBasic + " $");
         System.out.println("Total weight is: " + totalWeight + " kg");
+        System.out.println("Delivery cost is: " + deliveryCostBasic + " $");
+        System.out.println("Discount is " + discount + " %");
+        System.out.println("Discount is " + discountValue + " $");
+        System.out.println("Duty is " + duty + " %");
+        System.out.println("Duty is " + dutyValue + " $");
+        System.out.println("Final price is: " + finalPrice + " $");
+    }
 
+    public static double getDeliveryCostBasic(double totalWeight) {
         int deliveryCostBasic;
         if (totalWeight <= 2) {
             deliveryCostBasic = 5;
         } else {
             deliveryCostBasic = 12;
         }
-        System.out.println("Delivery cost is: " + deliveryCostBasic + " $");
+        return deliveryCostBasic;
+    }
 
-        int discount = 0;
+    public static double getDiscountPercent(boolean hasDiscount, double totalPriceBasic) {
+        double discount = 0;
         if (hasDiscount && totalPriceBasic > 50) {
             discount = 10;
         }
-        System.out.println("Discount is " + discount + " %");
+        return discount;
+    }
 
-        double discountValue = totalPriceBasic * discount / 100;
-        double totalPriceWithDiscount = totalPriceBasic - discountValue;
-        System.out.println("Discount is " + discountValue + " $");
-
-        int duty = 0;
+    public static double getDutyPercent(boolean hasDiscount, double totalPriceWithDiscount) {
+        double duty = 0;
         if (!hasDiscount && totalPriceWithDiscount > 100) {
             duty = 10;
         }
-        System.out.println("Duty is " + duty + " %");
-
-        double dutyValue = totalPriceWithDiscount * duty / 100;
-        double totalPriceWithDiscountAndDuty = totalPriceWithDiscount + dutyValue;
-        System.out.println("Duty is " + dutyValue + " $");
-
-        double finalPrice = totalPriceWithDiscountAndDuty + deliveryCostBasic;
-
-        System.out.println("Final price is: " + finalPrice + " $");
+        return duty;
     }
 }
